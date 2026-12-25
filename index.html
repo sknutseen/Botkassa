@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="nb"><head><meta charset="utf-8">
-<meta name="apple-mobile-web-app-title" content="Botkassa">
+<meta name="apple-mobile-web-app-title" content="Sone 2">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Botkassa</title>
+<title>Hjerteinfarkt i Sone 2</title>
 <meta name="claude:search" content="Felles treningslogg for en kompisgjeng med botkasse. Logg økter, godkjenn hverandres, se ukesstatus, bøter, innbetalinger og penger til guttetur.">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -25,30 +25,39 @@ button{font-weight:600;cursor:pointer}button:active{transform:scale(.97)}button.
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 form{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}form input,form select{flex:1}
 label{display:block;margin:.5rem 0;width:100%}
+h1{font-size:1.6rem;font-weight:800;letter-spacing:-.03em;margin:0;line-height:1.15}
+header{background:#14162b}header svg{width:100%;margin:.4rem 0}
+:root{--acc:#e5383b}:root[data-theme=dark]{--acc:#e5383b}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--acc:#e5383b}}
+nav{position:sticky;top:env(safe-area-inset-top,0px);display:flex;gap:4px;background:var(--bg);padding:.5rem 0;z-index:2}
+nav button{flex:1;padding:.6rem .2rem;font-size:13px}nav button[aria-current]{background:var(--acc);color:#fff;border-color:var(--acc)}
+section label{font-weight:600;font-size:14px}label input,label select{display:block;width:100%;margin-top:.25rem}
+#log>*{flex:1 1 100%}progress{width:100%;accent-color:#ff5a5f}textarea{width:100%}
+.photo{width:100%;max-height:20rem;object-fit:cover;border-radius:14px}
+.meter{height:10px;border-radius:99px;background:var(--acc);margin:.5rem 0}
 </style></head><body><main>
-<header><small>I botkassa</small><div class="sum" id="pot">–</div><div id="owed"></div><progress id="bar" hidden aria-label="Spart til guttetur" style="width:100%;accent-color:var(--acc)"></progress><small id="trip"></small></header>
+<header><h1>Hjerteinfarkt i Sone 2</h1>
+<svg viewBox="0 0 300 40" aria-hidden="true"><path d="M0 22H90l10-8 10 8h14l10-20 14 36 12-24 8 8h132" fill="none" stroke="#ff5a5f" stroke-width="3" stroke-linejoin="round"/></svg>
+<small>I botkassa</small><div class="sum" id="pot">–</div><div id="owed"></div><progress id="bar" hidden aria-label="Spart til guttetur"></progress><small id="trip"></small></header>
 <p id="status" role="status">Kobler til …</p>
 <div id="app" hidden>
-<label>Jeg er <select id="me"></select></label>
-<form id="log"><input type="date" id="date" required aria-label="Dato"><input id="what" placeholder="Hva trente du?" maxlength="60" required><button class="go">Logg økt</button></form>
+<nav><button type="button" data-t="uka">Uka</button><button type="button" data-t="stat">Statistikk</button><button type="button" data-t="regler">Slik funker det</button><button type="button" data-t="mer">Mer</button></nav>
+<section id="uka">
+<form id="log" class="card"><label>Jeg er<select id="me"></select></label><input type="date" id="date" required aria-label="Dato"><input id="what" placeholder="Hva trente du?" maxlength="60" required><label>Bilde fra økta (valgfritt)<input type="file" id="photo" accept="image/*"></label><button class="go">Logg økt</button></form>
 <h2 id="week"></h2><div id="board"></div>
 <h2>Venter på godkjenning</h2><div id="pend"></div>
-<h2>Siste godkjente</h2><div id="done"></div>
-<h2>Toppliste</h2><div id="top" class="card"></div>
-<button type="button" id="copy">Kopier ukesrapport</button><textarea id="report" hidden readonly rows="7" aria-label="Ukesrapport" style="width:100%"></textarea>
-<h2>Gjengen</h2>
+<h2>Siste økter</h2><div id="done"></div></section>
+<section id="stat"><h2>Flest økter</h2><div id="rank"></div><h2>Lengst rekke</h2><div id="top" class="card"></div>
+<button type="button" id="copy">Kopier ukesrapport</button><textarea id="report" hidden readonly rows="7" aria-label="Ukesrapport"></textarea></section>
+<section id="regler"><h2>Slik funker det</h2><div id="how"></div></section>
+<section id="mer"><h2>Gjengen</h2>
 <form id="add"><input id="name" placeholder="Navn på kompis" maxlength="30" required><button>Legg til</button></form>
-<form id="pay"><select id="who" aria-label="Hvem betaler"></select><input type="number" id="amt" min="1" placeholder="Kroner" required><button>Registrer betaling</button></form>
-<div id="paid"></div>
-<h2>Regler</h2>
-<form id="cfg" class="card">
-<label>Bot per manglende økt (kr)<br><input type="number" id="fine" min="0" required></label>
-<label>Bottak per person per måned (kr)<br><input type="number" id="cap" min="0" required></label>
-<label>Sparemål guttetur (kr, 0 = skjult)<br><input type="number" id="target" min="0" required></label>
-<label>Økter per uke<br><input type="number" id="goal" min="1" max="7" required></label>
-<label>Oppstart<br><input type="date" id="start" required></label>
-<button>Lagre regler</button></form>
-<small>Uka går mandag til søndag. En økt teller når en kompis har godkjent den. En uke hører til måneden torsdagen ligger i. Endrede regler regnes også bakover.</small>
+<h2>Innbetalinger</h2><form id="pay"><select id="who" aria-label="Hvem betaler"></select><input type="number" id="amt" min="1" placeholder="Kroner" required><button>Registrer</button></form><div id="paid"></div>
+<h2>Endre regler</h2><form id="cfg" class="card">
+<label>Bot per manglende økt (kr)<input type="number" id="fine" min="0" required></label>
+<label>Bottak per person per måned (kr)<input type="number" id="cap" min="0" required></label>
+<label>Sparemål guttetur (kr, 0 = skjult)<input type="number" id="target" min="0" required></label>
+<label>Økter per uke<input type="number" id="goal" min="1" max="7" required></label>
+<label>Oppstart<input type="date" id="start" required></label><button>Lagre regler</button></form></section>
 </div></main>
 <script>
 const URL_="https://irpyfjjwbmpzawggtjuo.supabase.co",KEY="sb_publishable_u5pNXS80OOuWuCIMwBKXKA_22lv4teC";
@@ -79,6 +88,7 @@ async function makeDb(){
   s.cb({docs:rows.map(x=>({id:x.path.split("/")[1],data:()=>x.data}))})}catch(e){s.err(e)}};
  const all=()=>subs.forEach(load);setInterval(()=>{if(!document.hidden)all()},10000);
  return{doc:path=>({set:async data=>{await api("",{method:"POST",headers:{Prefer:"resolution=merge-duplicates"},body:JSON.stringify({path,col:path.split("/")[0],data})});all()},
+   get:async()=>{const r=await(await api("?path=eq."+encodeURIComponent(path))).json();return r[0]&&r[0].data},
    delete:async()=>{await api("?path=eq."+encodeURIComponent(path),{method:"DELETE"});all()}}),
   collection:col=>({onSnapshot:(cb,err)=>{const s={col,cb,err};subs.push(s);load(s)}})}}
 const $=id=>document.getElementById(id);
@@ -98,11 +108,17 @@ const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const count=(m,w,ok)=>data.workouts.filter(x=>x.member===m&&mon(x.date)===w&&!!x.by===ok).length;
 const free=(m,w)=>data.frees.some(f=>f.id===m+"_"+w);
 const month=w=>plus(w,3).slice(0,7);
-function stats(m){const c=cfg(),months={},now=mon(iso(new Date()));let w=mon(c.start>m.from?c.start:m.from),streak=0;
+function stats(m){const c=cfg(),months={},now=mon(iso(new Date()));let w=mon(c.start>m.from?c.start:m.from),streak=0,weeks=0,hit=0;
  for(;w<=now;w=plus(w,7)){if(free(m.id,w))continue;const miss=Math.max(0,c.goal-count(m.id,w,true));
   if(w===now){if(!miss)streak++;break}
-  streak=miss?0:streak+1;const k=month(w);months[k]=Math.min(c.cap,(months[k]||0)+miss*c.fine)}
- return{streak,months,total:Object.values(months).reduce((a,b)=>a+b,0),n:data.workouts.filter(x=>x.member===m.id&&x.by).length}}
+  streak=miss?0:streak+1;weeks++;if(!miss)hit++;const k=month(w);months[k]=Math.min(c.cap,(months[k]||0)+miss*c.fine)}
+ return{streak,months,pct:weeks?Math.round(100*hit/weeks):null,recent:data.workouts.filter(x=>x.member===m.id&&x.by&&x.date>plus(iso(new Date()),-30)).length,total:Object.values(months).reduce((a,b)=>a+b,0),n:data.workouts.filter(x=>x.member===m.id&&x.by).length}}
+const pics={};
+function pic(id){const i=el("img",null,"photo");i.alt="Bilde fra økta";pics[id]=pics[id]||db.doc("img/"+id).get().catch(()=>{delete pics[id]});pics[id].then(d=>{if(d)i.src=d.src});return i}
+async function shrink(file){const i=new Image();i.src=URL.createObjectURL(file);await i.decode();const k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.7)}
+function tab(t){for(const x of document.querySelectorAll("section"))x.hidden=x.id!==t;for(const b of document.querySelectorAll("nav button"))b.toggleAttribute("aria-current",b.dataset.t===t)}
+for(const b of document.querySelectorAll("nav button"))b.onclick=()=>tab(b.dataset.t);
+tab("uka");
 function render(){
  if(got.size<5)return;
  $("app").hidden=false;
@@ -126,12 +142,16 @@ function render(){
  $("bar").hidden=!c.target;$("bar").max=c.target||1;$("bar").value=paid;$("trip").textContent=c.target?paid+" av "+c.target+" kr til guttetur":"";
  const rank=ms.map(m=>({m,...stats(m)})).sort((a,b)=>b.streak-a.streak||b.n-a.n);
  $("top").replaceChildren(...rank.map((r,i)=>{const d=el("div",null,"row");d.append(el("strong",(i+1)+". "+r.m.name),el("small",r.streak+" uker på rad, "+r.n+" økter"));return d}));
+ const most=Math.max(1,...rank.map(r=>r.n));
+ $("rank").replaceChildren(...[...rank].sort((a,b)=>b.n-a.n).map((r,i)=>{const d=el("div",null,"card"),bar=el("div",null,"meter");bar.style.width=Math.max(3,100*r.n/most)+"%";
+  d.append(el("strong",(["🥇","🥈","🥉"][i]||i+1+".")+" "+r.m.name+": "+r.n+" økter"),bar,el("small",r.recent+" siste 30 dager"+(r.pct===null?"":", klarte målet "+r.pct+" % av ukene")));return d}));
+ $("how").replaceChildren(...[["1. Tren",c.goal+" godkjente økter hver uke, mandag til søndag."],["2. Logg","Velg navnet ditt, skriv hva du gjorde og legg gjerne ved et bilde."],["3. Godkjenn","En økt teller først når en kompis har godkjent den. Du kan ikke godkjenne dine egne."],["4. Bot",c.fine+" kr per økt som mangler når uka er over, maks "+c.cap+" kr per person per måned. En uke hører til måneden torsdagen ligger i."],["5. Fritak","Avtalt fritak gis med «Gi fritak» på navnet. Uka gir da ingen bot."],["6. Betaling","Betal til kassereren og registrer beløpet under «Mer». Pengene går til guttetur."],["Oppstart","Bøter løper fra uke "+weekNo(c.start)+" ("+c.start.split("-").reverse().join(".")+")."]].map(([h,t])=>{const d=el("div",null,"card");d.append(el("strong",h),el("div",t));return d}));
  $("paid").replaceChildren(...[...data.payments].sort((a,b)=>b.at-a.at).slice(0,5).map(p=>{const d=el("div",null,"card row");d.append(el("span",name(p.member)+" betalte "+p.amount+" kr"),btn("Slett",()=>del("payments/"+p.id),true));return d}));
- $("report").value=["Botkassa, uke "+weekNo(w),...ms.map(m=>{const due=stats(m).total-data.payments.filter(x=>x.member===m.id).reduce((s,x)=>s+x.amount,0);return m.name+": "+(free(m.id,w)?"fritak":count(m.id,w,true)+"/"+c.goal)+(due>0?", skylder "+due+" kr":"")}),"I kassa: "+paid+" kr"].join("\n");
+ $("report").value=["Hjerteinfarkt i Sone 2, uke "+weekNo(w),...ms.map(m=>{const due=stats(m).total-data.payments.filter(x=>x.member===m.id).reduce((s,x)=>s+x.amount,0);return m.name+": "+(free(m.id,w)?"fritak":count(m.id,w,true)+"/"+c.goal)+(due>0?", skylder "+due+" kr":"")}),"I kassa: "+paid+" kr"].join("\n");
  const row=x=>{const card=el("div",null,"card row"),t=el("div");t.append(el("strong",name(x.member)+": "+x.what),el("br"),el("small",x.date+(x.by?", godkjent av "+name(x.by):"")));
   const acts=el("div",null,"row");
   if(!x.by&&me&&me!==x.member&&ms.some(m=>m.id===me))acts.append(btn("Godkjenn",()=>{const{id,...v}=x;put("workouts/"+id,{...v,by:me})}));
-  acts.append(btn("Slett",()=>del("workouts/"+x.id),true));card.append(t,acts);return card};
+  acts.append(btn("Slett",()=>{del("workouts/"+x.id);if(x.img)del("img/"+x.id)},true));card.append(t,acts);if(x.img)card.append(pic(x.id));return card};
  const sorted=[...data.workouts].sort((a,b)=>b.date.localeCompare(a.date));
  const list=(id,xs,empty)=>$(id).replaceChildren(...(xs.length?xs.map(row):[el("small",empty)]));
  list("pend",sorted.filter(x=>!x.by),"Ingen økter venter.");
@@ -141,8 +161,11 @@ function render(){
 $("date").value=$("date").max=iso(new Date());
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("report").value);$("copy").textContent="Kopiert"}catch(e){$("report").hidden=false;$("report").select()}};
 $("me").onchange=e=>{me=e.target.value;try{localStorage.setItem("me",me)}catch(x){}render()};
-$("log").onsubmit=e=>{e.preventDefault();if(!me){$("status").textContent="Velg hvem du er først.";return}
- put("workouts/"+newId(),{member:me,date:$("date").value,what:$("what").value.trim()});$("what").value=""};
+$("log").onsubmit=async e=>{e.preventDefault();if(!me){$("status").textContent="Velg hvem du er først.";return}
+ const id=newId(),w={member:me,date:$("date").value,what:$("what").value.trim()},file=$("photo").files[0],go=e.target.querySelector(".go");go.disabled=true;
+ try{if(file){$("status").textContent="Laster opp bilde …";await db.doc("img/"+id).set({src:await shrink(file)});w.img=true}
+  await db.doc("workouts/"+id).set(w);$("what").value=$("photo").value="";$("status").textContent="Økta er logget og venter på godkjenning."}
+ catch(x){$("status").textContent="Ble ikke lagret. Prøv igjen, eventuelt uten bilde."}go.disabled=false};
 $("add").onsubmit=e=>{e.preventDefault();put("members/"+newId(),{name:$("name").value.trim(),from:iso(new Date())});$("name").value=""};
 $("pay").onsubmit=e=>{e.preventDefault();if(!$("who").value){$("status").textContent="Velg hvem som betaler.";return}
  put("payments/"+newId(),{member:$("who").value,amount:+$("amt").value,at:Date.now()});$("amt").value=""};
