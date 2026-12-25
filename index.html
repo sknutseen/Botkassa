@@ -67,6 +67,11 @@ async function makeDb(){
   f.onsubmit=async e=>{e.preventDefault();const[m,p]=f.querySelectorAll("input");
    try{await token("password",{email:m.value.includes("@")?m.value.trim():m.value.trim().toLowerCase()+"@botkassa.local",password:p.value});f.remove();done()}catch(x){$("status").textContent="Kunne ikke logge inn. Sjekk brukernavn og passord."}}});
  const out=document.createElement("button");out.type="button";out.textContent="Logg ut";out.onclick=()=>{keep(null);location.reload()};$("app").append(out);
+ const pw=document.createElement("button");pw.type="button";pw.textContent="Bytt passord";pw.onclick=async()=>{
+  const p=prompt("Nytt passord (minst 6 tegn):");if(!p)return;
+  try{await fresh();const r=await fetch(URL_+"/auth/v1/user",{method:"PUT",headers:{apikey:KEY,Authorization:"Bearer "+ses.a,"Content-Type":"application/json"},body:JSON.stringify({password:p})});
+   alert(r.ok?"Passordet er byttet.":"Passordet ble ikke byttet. Prøv et lengre passord, eller logg ut og inn igjen.")}catch(e){alert("Passordet ble ikke byttet. Sjekk nettet og prøv igjen.")}};
+ $("app").append(" ",pw);
  const subs=[];
  const api=async(q,opt={})=>{await fresh();const r=await fetch(URL_+"/rest/v1/docs"+q,{...opt,headers:{apikey:KEY,Authorization:"Bearer "+ses.a,"Content-Type":"application/json",...opt.headers}});
   if(!r.ok){throw new Error(r.status)}return r};
