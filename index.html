@@ -62,10 +62,10 @@ async function makeDb(){
   busy=busy||token("refresh_token",{refresh_token:ses.r}).catch(e=>{if(e.status===400||e.status===401){keep(null);location.reload()}throw e}).finally(()=>busy=null);await busy};
  if(!ses)await new Promise(done=>{
   const f=document.createElement("form");f.className="card";
-  f.innerHTML='<label>E-post<br><input type="email" autocomplete="username" required style="width:100%"></label><label>Passord<br><input type="password" autocomplete="current-password" required style="width:100%"></label><button class="go">Logg inn</button>';
+  f.innerHTML='<label>Brukernavn<br><input type="text" autocomplete="username" autocapitalize="none" autocorrect="off" required style="width:100%"></label><label>Passord<br><input type="password" autocomplete="current-password" required style="width:100%"></label><button class="go">Logg inn</button>';
   $("status").before(f);
   f.onsubmit=async e=>{e.preventDefault();const[m,p]=f.querySelectorAll("input");
-   try{await token("password",{email:m.value.trim(),password:p.value});f.remove();done()}catch(x){$("status").textContent="Kunne ikke logge inn. Sjekk e-post og passord."}}});
+   try{await token("password",{email:m.value.includes("@")?m.value.trim():m.value.trim().toLowerCase()+"@botkassa.local",password:p.value});f.remove();done()}catch(x){$("status").textContent="Kunne ikke logge inn. Sjekk brukernavn og passord."}}});
  const out=document.createElement("button");out.type="button";out.textContent="Logg ut";out.onclick=()=>{keep(null);location.reload()};$("app").append(out);
  const subs=[];
  const api=async(q,opt={})=>{await fresh();const r=await fetch(URL_+"/rest/v1/docs"+q,{...opt,headers:{apikey:KEY,Authorization:"Bearer "+ses.a,"Content-Type":"application/json",...opt.headers}});
